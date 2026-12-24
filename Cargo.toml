@@ -1,0 +1,27 @@
+[package]
+name = "aiec"
+version = "0.0.1"
+edition = "2021"
+description = "Open-source AIE2 compiler for AMD XDNA2 NPUs"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+thiserror = "1"
+
+[dev-dependencies]
+pretty_assertions = "1"
+
+[[bin]]
+name = "aiec"
+path = "src/main.rs"
+
+[lib]
+path = "src/lib.rs"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

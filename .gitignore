@@ -1,0 +1,34 @@
+target/
+.venv/
+__pycache__/
+*.pyc
+experiments/*/build/
+experiments/*/result.json
+experiments/*/.tmp.*
+*.elf
+*.o
+
+# Build-Artefakte aus npu_demo/
+npu_demo/*.xclbin
+npu_demo/_*.xclbin
+npu_demo/*.bin
+npu_demo/*.mlir.prj/
+npu_demo/*.prj/
+npu_demo/aie.*
+npu_demo/insts_*.bin
+npu_demo/bench_runner
+npu_demo/bench_min
+npu_demo/bench_col
+npu_demo/bench_mmul
+npu_demo/bench_multi
+npu_demo/bench_i8i4
+npu_demo/bench_bfp
+npu_demo/bench_gemv
+npu_demo/bench_int8_min
+npu_demo/vvm_runner
+npu_demo/test_utils.o
+
+# Scratch / temp
+/tmp/
+*.log
+core

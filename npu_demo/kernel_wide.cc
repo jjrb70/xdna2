@@ -1,0 +1,20 @@
+// Variante C: Breitere Vektoren (128-lane statt 64)
+#include <aie_api/aie.hpp>
+using namespace aie;
+#ifndef DEPTH
+#define DEPTH 16384
+#endif
+extern "C" void bench_mac(int8_t *restrict a, int8_t *restrict b, int8_t *restrict c) {
+    constexpr int LEN = 128, N = 256;
+    for (int i = 0; i < N; i += LEN) {
+        auto va = load_v<LEN>(a + i);
+        auto vb = load_v<LEN>(b + i);
+        accum<acc32, LEN> acc = zeros<acc32, LEN>();
+        for (int k = 0; k < DEPTH; ++k) {
+            chess_prepare_for_pipelining
+            acc = mac(acc, va, vb);
+        }
+        auto vc = acc.to_vector<int8>(0);
+        store_v(c + i, vc);
+    }
+}
